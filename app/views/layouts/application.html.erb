@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Shark Blog" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <div id="outer">
+      <div id="upbg"></div>
+
+      <div id="inner">
+        <div id="header">
+          <h1><span>Rails</span>Project</h1>
+          <h2>by Vinod</h2>
+        </div>
+
+        <div id="splash"></div>
+
+        <div id="menu">
+          <ul>
+            <li class="first"><a href="">Home</a></li>
+            <li><a href="#">Archives</a></li>
+            <li><a href="#">Links</a></li>
+            <li><a href="#">Resources</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+
+          <div id="date">april 29, 2025</div>
+        </div>
+
+        <div id="primarycontent">
+          <div class="post">
+            <div class="header">
+              <h3>Rails_demo</h3>
+            </div>
+          </div>
+
+          <%= yield %>
+        </div>
+
+        <div id="secondarycontent">
+          <h3>About Me</h3>
+          <div class="content">
+            <%= image_tag "shelby2.jpg", class: "picB", width: "500px", alt: "About Me" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
